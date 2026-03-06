@@ -1,0 +1,31 @@
+api:
+  id: "20749416"
+  
+tms:
+  target:
+    host: "erpuat2.superprocure.com"
+    port: "443"
+    path: 
+      "requisition": "/api/requisition/create/v1"
+      "invoiceDetails": "/api/invoiceDetails/v1"
+      "ibd": "/api/ibd/v1"
+      "goodsReceivedNotes": "/api/goodsReceivedNotes/v4"
+      "cancelTransaction": "/api/cancelTransaction/v1"
+      "serviceEntry": "/api/serviceEntry/v2"
+      "miroAccounts": "/api/accounts/miro/direct"
+      "miroPayment": "/api/miroPayment/v1"
+    username: "185934"
+    password: "d0e5da488fe6e7af6743bfa25b94ffa4"
+    
+superprocure:
+  processApi:
+    host: "superprocure-orchestration-prc-api-plkk5q.m98vj.sgp-s1.cloudhub.io"
+    port: "443"
+    clientId: "7a79ebf7d10c43e9a9fd2e41eacc9c02"
+    clientSecret: "5EaDc137CD35492dB0025cC96A724a73"
+    path:
+      tripDetails: "/api/tripDetails"
+      requisitionResponse: "/api/requisitionResponse"
+      servicePo: "/api/servicePO"
+      miroPark: "/api/miroPark"
+      tracking: "/api/tracking"

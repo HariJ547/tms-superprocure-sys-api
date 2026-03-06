@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<configuration-properties doc:name="Configuration properties" doc:id="ec33f801-6404-490b-839d-a57bd441cdd4" file="config\api-common-config.yaml" />
+	<configuration-properties doc:name="Configuration properties" doc:id="c741c9dc-874c-4215-8997-b3ec9d1ace24" file="config\api-${env}-config.yaml" />
+	<configuration-properties doc:name="Configuration properties" doc:id="bd441087-8cf2-421a-9066-ae7c1f31e3ea" file="config\vault\api-${env}-config.yaml" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config" doc:id="110b9682-76bf-4d8b-910e-9f67bb698891" file="config\vault\api-${env}-config.yaml" key="${secret.key}" />
+ 	 <api-gateway:autodiscovery apiId="${api.id}" ignoreBasePath="true" doc:name="API Autodiscovery" doc:id="114000a5-0940-48b8-a29d-840949a3b2c5" flowRef="tms-superpocure-sys-api-main" />
+	  <http:request-config name="HTTPS_Target_Request_config" doc:name="HTTP Request config" doc:id="065f860f-a16d-4fed-9113-0eab66cab065" >
+		<http:request-connection protocol="HTTPS" host="#[vars.httpdetails.host]" port="#[vars.httpdetails.port]" >
+			<http:authentication >
+				<http:basic-authentication username="#[vars.httpdetails.headers.username]" password="#[vars.httpdetails.headers.password]" />
+			</http:authentication>
+		</http:request-connection>
+	</http:request-config>
+	<http:request-config name="HTTP_Req_config_to_process_api" doc:name="HTTP Request config" doc:id="f9b56dbc-b164-4045-b8cc-53c9bc157dcf" >
+		<http:request-connection host="#[vars.httpdetails.host]" port="#[vars.httpdetails.port]" protocol="HTTPS"/>
+	</http:request-config>
+ 
+</mule>

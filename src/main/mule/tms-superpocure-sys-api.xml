@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd ">
+    <http:listener-config name="tms-superpocure-sys-api-httpListenerConfig">
+        <http:listener-connection host="0.0.0.0" port="8081" />
+    </http:listener-config>
+    <apikit:config name="tms-superpocure-sys-api-config" api="resource::77244e51-10b3-4e70-b389-4f02ff9126da:tms-superpocure-sys-api:1.0.2:raml:zip:tms-superpocure-sys-api.raml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+    <flow name="tms-superpocure-sys-api-main">
+        <http:listener config-ref="tms-superpocure-sys-api-httpListenerConfig" path="/api/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:router config-ref="tms-superpocure-sys-api-config" />
+		<error-handler ref="global-error-handler" />
+    </flow>
+    <flow name="tms-superpocure-sys-api-console">
+        <http:listener config-ref="tms-superpocure-sys-api-httpListenerConfig" path="/console/*">
+            <http:response statusCode="#[vars.httpStatus default 200]">
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:response>
+            <http:error-response statusCode="#[vars.httpStatus default 500]">
+                <http:body>#[payload]</http:body>
+                <http:headers>#[vars.outboundHeaders default {}]</http:headers>
+            </http:error-response>
+        </http:listener>
+        <apikit:console config-ref="tms-superpocure-sys-api-config" />
+    </flow>
+    <flow name="post:\cancelTransaction:application\json:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-cancel-transaction-impl-flow" doc:id="ae7760fb-bff0-4e56-8b7d-d7d1d3ace3a1" name="post-cancel-transaction-impl-flow"/>
+    </flow>
+    <flow name="post:\goodsReceivedNotes:application\json:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-goods-received-notes-impl-flow" doc:id="b1016988-72ae-4695-b2ff-9e888d87d644" name="post-goods-received-notes-impl-flow"/>
+    </flow>
+    <flow name="post:\ibd:application\json:tms-superpocure-sys-api-config" doc:id="d46655a5-c5a5-4620-a279-8bf5df5877d2">
+        <flow-ref doc:name="post-inbound-delivery-impl-flow" doc:id="28c68f96-cec1-4d3e-842b-fb47d9906c14" name="post-inbound-delivery-impl-flow"/>
+    </flow>
+    <flow name="post:\invoiceDetails:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-invoice-details-impl-flow" doc:id="bba758cf-ff0e-4176-9110-5cb7b8d014ea" name="post-invoice-details-impl-flow"/>
+    </flow>
+    <flow name="post:\miroPark:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-miro-park-impl-flow" doc:id="3eb4abb0-05bd-4d1f-839d-1fd182031fa0" name="post-miro-park-impl-flow"/>
+    </flow>
+    <flow name="post:\miroPayment:application\json:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-miro-payments-impl-flow" doc:id="9345967e-74c3-4bb7-a896-48d6524110f4" name="post-miro-payments-impl-flow"/>
+    </flow>
+    <flow name="post:\miroPostAccount:application\json:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-miro-accounts-impl-flow" doc:id="32b86011-de48-4899-98b6-5e2221e9db5a" name="post-miro-accounts-impl-flow"/>
+    </flow>
+    <flow name="post:\requisitionCreate:application\json:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-requisition-create-impl-flow" doc:id="a4b91c44-0b51-4320-b185-77d00b96a23f" name="post-requisition-create-impl-flow"/>
+    </flow>
+    <flow name="post:\requisitionResponse:tms-superpocure-sys-api-config">
+		<flow-ref doc:name="requisition-response-impl-flow" doc:id="96273a0d-1540-475e-b799-0027e90a65c0" name="requisition-response-impl-flow"/>
+    </flow>
+    <flow name="post:\serviceEntry:application\json:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-service-entry-impl-flow" doc:id="97ed1ce4-0dd8-4389-a1cc-20d39e477b2e" name="post-service-entry-impl-flow"/>
+    </flow>
+    <flow name="post:\servicePO:tms-superpocure-sys-api-config">
+        <flow-ref doc:name="post-service-po-impl-flow" doc:id="adfcce4b-dff5-4c2a-99f5-bb62313987f9" name="post-service-po-impl-flow"/>
+    </flow>
+    <flow name="post:\tracking:tms-superpocure-sys-api-config">
+		<flow-ref doc:name="post-tracking-impl-flow" doc:id="4f7ce583-889a-4a79-acc8-a0af532c715c" name="post-tracking-impl-flow"/>
+    </flow>
+    <flow name="post:\tripDetails:tms-superpocure-sys-api-config">
+		<flow-ref doc:name="post-trip-details-impl-flow" doc:id="7b0479b2-dafa-437b-90c2-0335e5ef5f25" name="post-trip-details-impl-flow"/>
+    </flow>
+</mule>

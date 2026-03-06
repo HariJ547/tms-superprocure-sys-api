@@ -1,0 +1,29 @@
+api:
+  id: "20716079" 
+databricks:
+  host: "adb-2130213045176446.6.azuredatabricks.net"
+  upd_tb_job: "989816893853148"
+  base_path: "/api/2.0"
+  http:
+    path: "/api/2.0"
+    warehouseId: "your-warehouse-id"
+    put_file: "/dbfs/put"
+    run_job: "/jobs/run-now"
+  bulk:
+    file:
+      path: "/FileStore/tables/"
+
+sap:
+  db:
+    url: "jdbc:sap://10.131.100.175?instanceNumber=00&timeout=0&reconnect=true&databaseName=GEQ"
+    user: "KASMO"
+    password: "Gmmco@4567"
+    driver: "com.sap.db.jdbc.Driver"
+    
+file:
+  path:"C:\Users\Vasanth\Documents\GMMCO\revenue_sales.csv"  
+  
+
+  
+secret:
+  key: "1234567812345678" 

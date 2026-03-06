@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="post-miro-park-impl-flow" doc:id="5cd557e9-1c58-4cec-8cdb-f3570908c76c" >
+		<ee:transform doc:name="HTTP Details" doc:id="279f5587-f462-4919-97c4-2dd5a33906b1">
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+			<ee:variables>
+				<ee:set-variable variableName="flowName"><![CDATA["post-miro-park-impl-flow"]]></ee:set-variable>
+				<ee:set-variable variableName="httpDetails" ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"host": Mule::p('superprocure.processApi.host'),
+	"port": Mule::p('superprocure.processApi.port'),
+	"method": "POST",
+	"path": Mule::p('superprocure.processApi.path.miroPark'),
+	"headers": {
+		"client_id": Mule::p('superprocure.processApi.clientId'),
+		"client_secret": Mule::p('superprocure.processApi.clientSecret')
+	}
+}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Start Logger" doc:id="d9e99cbb-c802-4dc8-8cf1-1145ed5741ff" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "START"&#10;	&#10;}]' />
+		<flow-ref doc:name="common-https-process-api-flow" doc:id="b8697262-875f-44a5-9c21-3c47bf964bc2" name="common-https-process-api-flow"/>
+		<ee:transform doc:name="final response" doc:id="702cc10d-fd9d-4522-9a9c-ddcb4476ba20">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End Logger" doc:id="e28b62ad-b5f2-47c1-8b05-c236724ac446" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "END"&#10;}]'/>
+	</sub-flow>
+</mule>

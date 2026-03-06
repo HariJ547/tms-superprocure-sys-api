@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="post-requisition-create-impl-flow" doc:id="5cd557e9-1c58-4cec-8cdb-f3570908c76c" >
+		<ee:transform doc:name="target details" doc:id="f9511b02-2442-4e75-9df6-762387eb1750" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="httpDetails" ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"host": Mule::p('tms.target.host'),
+	"port": Mule::p('tms.target.port'),
+	"method": "POST",
+	"path": Mule::p('tms.target.path.requisition'),
+	"headers": {
+		"username": Mule::p('tms.target.username'),
+		"password": Mule::p('tms.target.password')
+	}
+}]]></ee:set-variable>
+				<ee:set-variable variableName="flowName" ><![CDATA["post-requisition-create-impl-flow"]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Start Logger" doc:id="9f0a7b93-dab3-4fd7-b41c-5fe58983c231" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "START"&#10;	&#10;}]' />
+		<flow-ref doc:name="common-https-tms-flow" doc:id="b8697262-875f-44a5-9c21-3c47bf964bc2" name="common-https-tms-flow"/>
+		<ee:transform doc:name="final response" doc:id="702cc10d-fd9d-4522-9a9c-ddcb4476ba20">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="End Logger" doc:id="e28b62ad-b5f2-47c1-8b05-c236724ac446" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "END"&#10;	&#10;}]'/>
+	</sub-flow>
+</mule>

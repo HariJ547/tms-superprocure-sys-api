@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="tms-superpocure-sys-api-test-suite.xml" />
+	<munit:test name="post:\cancelTransaction" doc:id="cb92e237-0a8b-474b-96c3-2c9d38f6ca04" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="94dad07f-3190-4993-a91f-1cb6d598302a" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\cancelTransaction" doc:id="0ce21287-95a0-4bfe-bbdb-4b1552b52682" name="post:\cancelTransaction:application\json:tms-superpocure-sys-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\goodsReceivedNotes" doc:id="c8360fd9-e78c-4a53-8157-99e656c64b93" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="6ead4037-58f8-41cb-85be-0be28f7fef4e" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\goodsReceivedNotes" doc:id="233fd196-b010-4e40-9571-f20b5c32f9dc" name="post:\goodsReceivedNotes:application\json:tms-superpocure-sys-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\ibd:application" doc:id="1a1282ad-1fe4-4b54-996b-55f195b5e567" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="e22e9bc1-4ed6-49ed-8fa3-4db0723bd68d" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\ibd" doc:id="9260f587-d162-4ec0-ae40-f34fddeb099a" name="post:\ibd:application\json:tms-superpocure-sys-api-config"/>
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\invoiceDetails" doc:id="1553dea6-2b71-4027-a3c7-997e50e8ec0f" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="552367a7-513d-4f2f-98f7-2ccfa5286bdd" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\invoiceDetails" doc:id="64516f10-8f38-4ef8-98f5-daa0af79d5ed" name="post:\invoiceDetails:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\miroPark" doc:id="2c37b110-bde2-43a1-a879-b265518ba9a4" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="4f27d73a-870c-42c9-af51-59ee72e28f37" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="1879f397-2449-4144-a51c-9c88e4536039" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\miroPark" doc:id="52ac6fac-efe8-4aa3-ba55-de13cb794c88" name="post:\miroPark:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\miroPayment" doc:id="14d04801-b2a1-4f00-896d-9044b378c47a" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="d4aac744-e252-4ba4-8cb1-f087bad97643" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\miroPayment" doc:id="1eaf922d-9004-4314-9399-2d9601782cdf" name="post:\miroPayment:application\json:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\miroPostAccount" doc:id="f5335eb8-8f30-45dd-80ba-5f86d3bc59fb" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="24f6c95e-7878-4e85-b7e9-711ead138f57" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\miroPostAccount" doc:id="03b7e6a0-62b2-4d75-9dd1-5415a8101091" name="post:\miroPostAccount:application\json:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\requisitionCreate" doc:id="0ae7017f-ab48-4f42-8a34-234ddcb92638" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="95fab5de-ade6-4a2f-8c98-e98078671714" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\requisitionCreate" doc:id="a60e91e8-fd6e-4034-bf0b-8d2ae3a561b8" name="post:\requisitionCreate:application\json:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\requisitionResponse" doc:id="a46e4153-e786-4d80-863f-30fa3874c441" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="5150f201-31cc-4bbc-abf7-5dfa54fc0efd" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="1879f397-2449-4144-a51c-9c88e4536039" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\requisitionResponse" doc:id="f3c1b6fc-215d-40a3-9775-f47efcfcc2fb" name="post:\requisitionResponse:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\serviceEntry" doc:id="db270453-8bbe-4d34-8bbd-6a242be194bb" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="71f5e942-5027-49d6-b365-dc261bacc46a" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="bf5d9028-8481-4c6b-b250-8b4f36207455" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\serviceEntry" doc:id="dcf2ce5d-08e9-4b56-9953-499d53a741e7" name="post:\serviceEntry:application\json:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\servicePO" doc:id="7201fd80-c7ad-4905-9952-190ca7f03d02" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="4bbca393-ccd6-40d8-b28f-ce3e473b99eb" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="1879f397-2449-4144-a51c-9c88e4536039" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\servicePO" doc:id="5bc518a9-394b-4854-a449-ef27a404857e" name="post:\servicePO:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\tracking" doc:id="d24fa2e5-aa4e-47e9-bb9a-d090b99f8283" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="4de211e3-5e8e-4929-9720-ce6447005b1c" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="1879f397-2449-4144-a51c-9c88e4536039" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\tracking" doc:id="95fa60e4-336d-4a14-b195-963106fe7dd8" name="post:\tracking:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="post:\tripDetails" doc:id="92001eac-7b20-437b-b3cb-b656792b8718" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="http:request" doc:id="90b8af2b-9d59-4376-8cc2-8626569ba7f7" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="1879f397-2449-4144-a51c-9c88e4536039" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="post:\tripDetails" doc:id="c4e1db4c-f8bc-409d-a5b4-a84b2c733f7f" name="post:\tripDetails:tms-superpocure-sys-api-config" />
+		</munit:execution>
+	</munit:test>
+	<munit:test name="tms-superpocure-sys-api-test-suite-tms-superpocure-sys-api-mainTest" doc:id="e35f47b3-92ec-462b-82ed-387bd21d83f8" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="b68dddd6-a305-455e-affc-67b6f1a338ec" processor="apikit:router">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="tms-superpocure-sys-api-config" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to tms-superpocure-sys-api-main" doc:id="ee4d1ad4-5350-47f1-8fb8-205044cb717f" name="tms-superpocure-sys-api-main"/>
+		</munit:execution>
+	</munit:test>
+
+
+</mule>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<sub-flow name="common-https-tms-flow" doc:id="be88ab7e-a1ba-4f56-9e8e-091e9ff152ec" >
+		<logger level="INFO" doc:name="Before Log" doc:id="210145be-1b7b-42c7-838c-09c030ff0252" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "BEFORE REQUEST",&#10;	"requestPayload": payload&#10;}]'/>
+		<http:request doc:name="TMS Request" doc:id="bf5d9028-8481-4c6b-b250-8b4f36207455" method="#[vars.httpdetails.method]" path="#[vars.httpdetails.path]" config-ref="HTTPS_Target_Request_config" responseTimeout="#[300000]"/>
+		<logger level="INFO" doc:name="After Log" doc:id="b04d166f-e689-4feb-8efc-90b06526b619" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "AFTER REQUEST",&#10;	"requestPayload": payload&#10;}]'/>
+	</sub-flow>
+	<sub-flow name="common-https-process-api-flow" doc:id="a2f037c0-0b74-4f58-a505-31d8340bc984" >
+		<logger level="INFO" doc:name="Before Log" doc:id="adf3306b-26ad-48fa-acd4-fb90dc84ed78" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "BEFORE REQUEST",&#10;	"requestPayload": payload&#10;}]' />
+		<http:request doc:name="Request for process api" doc:id="1879f397-2449-4144-a51c-9c88e4536039" config-ref="HTTP_Req_config_to_process_api" method="#[vars.httpdetails.method]" path="#[vars.httpdetails.path]" responseTimeout="#[300000]">
+			<http:headers ><![CDATA[#[vars.httpdetails.headers]]]></http:headers>
+		</http:request>
+		<logger level="INFO" doc:name="After Log" doc:id="52d0c808-a773-4f22-8fd6-49b412bb9364" message='#[output application/json&#10;---&#10;{&#10;	"flowName": vars.flowName,&#10;	"tracePoint": "AFTER REQUEST",&#10;	"requestPayload": payload&#10;}]' />
+	</sub-flow>
+</mule>
